@@ -10,6 +10,24 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 
 ---
 
+## New in 1.2.0
+
+- **What's New**: after an update, a glass window lists what changed (Settings → Settings and backup → What's New in This Version opens it again)
+- **Mute notifications**: right-click the bell to mute everything for 1 hour, until tomorrow or until you turn them back on (the bell shows a slash); right-click a card to mute only that app. Muted notifications still go to the panel, without a pill
+- **Stacks by app**: each app becomes its own stack, with the edges of the cards behind it; the mouse wheel turns the stack, dragging the front card aside dismisses it, and a click opens the app's notifications
+- **Notifications close in a cascade**, like the Control Center (the same closing setting applies to both)
+- **Control Center**: new **VPN**, **mobile hotspot** and **timer and stopwatch** tiles; right-click a tile to **add it to the menu bar**, as on macOS Tahoe. A running timer or stopwatch shows its time on the bar
+- **Hot Corners**: an action for each corner of the screen (Task View, show desktop, notifications, Control Center, lock or Start)
+- **Go menu** for File Explorer, like the Finder's: Recents, the system folders, OneDrive, Network, Applications, Utilities, **Recent Folders**, **Go to Folder…** and **Connect to Server…**; folders open in the Explorer window in front
+- **Logo menu**: **Recent Items** (apps, documents and folders) and Task Manager; the logo can be **an image of your own**, painted in the bar's text color if you like
+- **Window → Move & Resize**: halves, quarters, fill, center and back to the previous size
+- **World Clock** in the calendar (Windows' additional clocks) and **Quick Actions** on a right-click of the search icon
+- **Smoother glass menus**: the highlight glides from item to item; with a menu or panel open, sliding along the bar switches to the next one (search and pinned tiles don't fire by just passing over them)
+- **Finder menus**: Show Clipboard, Get Info, Quick Look (with PowerToys Peek) and Show/Hide Status Bar
+- The **Copied** pill opens the clipboard history
+
+---
+
 ## New in 1.1.1
 
 ![Stacked notifications: the mouse wheel turns the stack, dragging the front card aside dismisses it, and a click spreads the cards into the list](screenshots/notifications-stack.webp)
@@ -35,7 +53,7 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 ## Highlights
 
 - **Global menu**: the menus of the app in front, on the bar. Classic Win32 apps show their real menus; modern apps show their menu bar through UI Automation when they have one; browsers, File Explorer, Office, VS Code and other apps get ready-made menus that send the app's own shortcuts. A **Window** menu lists the app's open windows, and **Help** searches every menu of the app
-- **Logo menu**: About This PC, System Settings, Microsoft Store (with pending update counts), Force Quit, Sleep, Hibernate, Restart, Shut Down, Lock Screen and Sign Out
+- **Logo menu**: About This PC, System Settings, Microsoft Store (with pending update counts), Recent Items, Task Manager, Sleep, Hibernate, Restart, Shut Down, Lock Screen and Sign Out
 - **Status icons**: battery, Wi-Fi, Bluetooth, sound (scroll to change the volume), display, keyboard layout, Now Playing (the song name scrolls when it doesn't fit; a thin round play or pause icon on the bar; large-cover, compact or full-cover panel (the cover fills it, with glass buttons on top, white ones in light glass themes) with a progress bar drawn as a line, a colored line or a wave), Focus, microphone and camera (the icons turn orange and green while in use, click to see which apps use them and mute the microphone), weather and search (Windows Search or Siri Plus Launchpad); icons that don't fit collapse into an arrow, and each icon can be turned on or off
 - **Control Center**: Wi-Fi, Bluetooth, media, dark mode, Do Not Disturb, brightness, sound and output, plus tiles you can add: night light, airplane mode, screenshot, screen recording, power mode and power plan, energy saver (one click on and off), magnifier, lock screen, calculator, Task Manager, emoji and show desktop. **Edit Controls** adds, removes, moves and resizes tiles. Power mode opens a box with the Windows 11 modes and power plans (repeated plans hidden). Tile names that don't fit scroll when the mouse is over the tile. Tiles can be pills or rounded squares
 - **Notice pills**: glass pills that drop from the bar for headphones, audio output, low battery, charger, Focus, Caps Lock, USB devices and drives, finished downloads, copy and cut, screenshots, screen recordings and Windows notifications (the ones you can act on stay longer and go to the bell panel), plus floating pills for volume, brightness and Bluetooth. Style (the bar's background, glass, liquid glass, custom liquid glass, light, dark or OLED), text color, live background, size, position, duration and animations are configurable

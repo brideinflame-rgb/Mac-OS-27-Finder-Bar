@@ -10,6 +10,24 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 
 ---
 
+## Novidades da 1.2.0
+
+- **Novidades**: depois de atualizar, uma caixa de vidro mostra o que mudou (Ajustes → Ajustes e backup → Novidades desta versão abre de novo)
+- **Silenciar notificações**: clique direito no sino para silenciar tudo por 1 hora, até amanhã ou até reativar (o sino fica riscado); clique direito num cartão silencia só aquele app. As silenciadas continuam indo para o painel, sem a pílula
+- **Pilhas por app**: cada app vira uma pilha, com as bordas dos cartões de trás; a roda do mouse gira a pilha, arrastar o cartão da frente o dispensa e um clique abre as notificações do app
+- **As notificações fecham em cascata**, como a Central (o mesmo ajuste de fechar vale para as duas)
+- **Central de Controle**: novos blocos de **VPN**, **Hotspot móvel** e **Timer e cronômetro**; clique direito num bloco para **adicioná-lo à barra de menus**, como no macOS Tahoe. O timer ou o cronômetro rodando mostra o tempo na barra
+- **Cantos Ativos**: uma ação para cada canto da tela (Visão de tarefas, mostrar área de trabalho, notificações, Central, bloquear ou Iniciar)
+- **Menu Ir** para o Explorador, como o do Finder: Recentes, as pastas do sistema, OneDrive, Rede, Aplicativos, Utilitários, **Pastas Recentes**, **Ir para a Pasta…** e **Conectar ao Servidor…**; as pastas abrem na janela do Explorador em foco
+- **Menu do logo**: **Itens Recentes** (apps, documentos e pastas) e Gerenciador de Tarefas; o logo pode ser **uma imagem sua**, pintada na cor do texto da barra se quiser
+- **Janela → Mover e Redimensionar**: metades, quartos, preencher, centralizar e voltar ao tamanho anterior
+- **Relógio mundial** no calendário (os relógios adicionais do Windows) e **Ações rápidas** no clique direito da lupa
+- **Menus de vidro mais fluidos**: o destaque desliza de um item para o outro; com um menu ou painel aberto, deslizar pela barra troca para o próximo (a busca e os blocos fixados não disparam só de passar o mouse)
+- **Menus do Finder**: Mostrar Área de Transferência, Obter Informações, Visualização Rápida (com o PowerToys Peek) e Mostrar/Ocultar Barra de Status
+- A pílula **Copiado** abre o histórico da área de transferência
+
+---
+
 ## Novidades da 1.1.1
 
 ![Notificações empilhadas: a roda do mouse gira a pilha, arrastar o cartão da frente para o lado o dispensa e um clique abre os cartões na lista](screenshots/notifications-stack.webp)
@@ -35,7 +53,7 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 ## Destaques
 
 - **Menu global**: os menus do app em primeiro plano, na barra. Apps Win32 clássicos mostram os menus de verdade; apps modernos mostram a barra de menus deles por UI Automation quando existe; navegadores, Explorador de Arquivos, Office, VS Code e outros ganham menus prontos que mandam os atalhos do próprio app. O menu **Janela** lista as janelas abertas do app, e a **Ajuda** busca em todos os menus dele
-- **Menu do logo**: Sobre este PC, Ajustes do Sistema, Microsoft Store (com o número de atualizações pendentes), Forçar encerramento, Suspender, Hibernar, Reiniciar, Desligar, Bloquear tela e Encerrar sessão
+- **Menu do logo**: Sobre este PC, Ajustes do Sistema, Microsoft Store (com o número de atualizações pendentes), Itens Recentes, Gerenciador de Tarefas, Suspender, Hibernar, Reiniciar, Desligar, Bloquear tela e Encerrar sessão
 - **Ícones de estado**: bateria, Wi-Fi, Bluetooth, som (role sobre o ícone para mudar o volume), tela, layout de teclado, Tocando agora (o nome da música passa quando não cabe; na barra, um ícone redondo e fino de play ou pausa; painel com capa grande, compacto ou capa inteira (a capa ocupa o painel, com botões de vidro por cima, brancos nos temas de vidro claros) e barra de progresso em linha, linha colorida ou onda), Foco, microfone e câmera (os ícones ficam laranja e verde quando em uso; clique para ver quais apps estão usando e silenciar o microfone), previsão do tempo e busca (Pesquisa do Windows ou Siri Plus Launchpad); os ícones que não cabem se recolhem numa seta, e cada ícone pode ser ligado ou desligado
 - **Central de Controle**: Wi-Fi, Bluetooth, mídia, modo escuro, Não Perturbe, brilho, som e saída de áudio, e blocos que você pode adicionar: luz noturna, modo avião, captura de tela, gravação de tela, modo e plano de energia, economia de energia (liga e desliga com um clique), lupa, bloquear tela, calculadora, Gerenciador de Tarefas, emojis e mostrar área de trabalho. **Editar controles** adiciona, remove, move e redimensiona os blocos. O modo de energia abre uma caixa com os modos do Windows 11 e os planos de energia (planos repetidos ficam ocultos). Os nomes dos blocos que não cabem passam ao parar o mouse em cima. Os blocos podem ser pílulas ou quadrados arredondados
 - **Pílulas de aviso**: pílulas de vidro que descem da barra para fones, saída de áudio, bateria fraca, carregador, Foco, Caps Lock, dispositivos USB e discos, downloads concluídos, copiar e recortar, capturas e gravações de tela e notificações do Windows (as que permitem uma ação ficam mais tempo e vão para o painel do sino), além de pílulas flutuantes de volume, brilho e Bluetooth. Estilo (o fundo da barra, vidro, vidro líquido, vidro líquido personalizado, claro, escuro ou OLED), cor do texto, fundo ao vivo, tamanho, posição, duração e animações são ajustáveis
