@@ -341,6 +341,8 @@ struct Settings {
     int theme;  // 0 auto, 1 dark, 2 light
     int panelTheme;  // 0 auto, 1 dark, 2 light
     DWORD tintDark, tintLight;
+    int menuOpacity, menuBlur;  // menus : opacity (%) blur (%)
+    int widgetOpacity, widgetBlur;  // widgets and panelq : opacity (%) blur (%)
     bool allMonitors;
     bool barPerMon;             // "Personalizar por monitor": cada monitor com fundo e cor do texto próprios
     bool panelLookCustom;       // Tema dos painéis: false = acompanha a barra; true = panelLookStyle
@@ -489,6 +491,10 @@ struct GlassPrefs {
     bool tinted = false;    // Vidro líquido personalizado: a cor no topo, vidro limpo embaixo
 };
 static GlassPrefs g_glass;
+// What glass surface is drawing : elle choisit les réglages d'opacité et de flou.
+enum GlassSurface { SURFACE_WIDGET, SURFACE_MENU, SURFACE_PLAIN };  // PLAIN : Original glass
+static GlassSurface g_surface = SURFACE_WIDGET;
+static float g_minBlur = 0;  // minimal blur asking to  (0 for taskbar)
 // Distância extra entre a barra e os painéis com vidro líquido (as bordas
 // refratam o que está perto; longe da barra, não puxam as letras dela).
 static int NightGet();
@@ -621,6 +627,10 @@ static const UiDefault kUiDefaults[] = {
     {L"tintColor", L"#050505"},
     {L"tintLevel", L"100"},
     {L"tintReach", L"29"},
+    {L"menuOpacity", L"70"},
+    {L"menuBlur", L"50"},
+    {L"widgetOpacity", L"70"},
+    {L"widgetBlur", L"50"},
     {L"selectionBar", L"blue"},
     {L"selectionBar2", L"none"},
     {L"allMonitors", L"1"},
@@ -999,6 +1009,10 @@ static void LoadSettings() {
         s.tintLevel = std::clamp(OvrInt(L"tintLevel"), 0, 100);
         s.tintReach = std::clamp(OvrInt(L"tintReach"), 0, 100);
     }
+    s.menuOpacity = std::clamp(OvrInt(L"menuOpacity"), 0, 100);
+    s.menuBlur = std::clamp(OvrInt(L"menuBlur"), 0, 100);
+    s.widgetOpacity = std::clamp(OvrInt(L"widgetOpacity"), 0, 100);
+    s.widgetBlur = std::clamp(OvrInt(L"widgetBlur"), 0, 100);
     s.selBar = SelIndex(OvrStr(L"selectionBar"));
     {
         std::wstring v2 = OvrStr(L"selectionBar2");
@@ -7258,6 +7272,7 @@ static bool LqDraw(ID2D1RenderTarget* rt, LiquidSurface& l, const D2D1_RECT_F& r
                 float band = std::min(std::min(w, h) * 0.42f, 30 * s);
                 float depth = animating ? 0 : band * GlassR() / 100.0f * 1.6f;
                 float sigma = CtxFrost() ? 22 * s : std::pow(GlassB() / 100.0f, 2.0f) * 4 * s;
+                sigma = std::max(sigma, g_minBlur);
                 l.src->SetInput(0, l.snap);
                 l.src->SetValue(D2D1_2DAFFINETRANSFORM_PROP_TRANSFORM_MATRIX,
                                 D2D1::Matrix3x2F::Translation((float)(l.rc.left - wr.left), (float)(l.rc.top - wr.top)));
@@ -7391,7 +7406,20 @@ static void DrawLiquidGlass(ID2D1RenderTarget* rt, ID2D1SolidColorBrush* br, con
     }
 
     // 1b. Vidro líquido: o fundo refratado por baixo da tinta.
+    const int opacity = g_surface == SURFACE_MENU ? g_settings.menuOpacity
+                      : g_surface == SURFACE_WIDGET ? g_settings.widgetOpacity : 0;
+    const int blur = g_surface == SURFACE_MENU ? g_settings.menuBlur
+                   : g_surface == SURFACE_WIDGET ? g_settings.widgetBlur : 0;
+    g_minBlur = blur / 100.0f * 24 * s;
     if (g_lqCur && !solidWhite && LqDraw(rt, *g_lqCur, r, radius, s)) glassOk = true;
+    g_minBlur = 0;
+
+    // A uniform veil between the background and the tint of the glass.
+    if (!solidWhite && opacity > 0) {
+        float a = opacity / 100.0f;
+        br->SetColor(g_light ? D2D1::ColorF(0.95f, 0.95f, 0.97f, a) : D2D1::ColorF(0.11f, 0.11f, 0.12f, a));
+        rt->FillRoundedRectangle(rr, br);
+    }
 
     // Vidro líquido personalizado (Siri Plus Launchpad): a cor escolhida no
     // topo, sumindo em vidro limpo; a luz se junta numa linha fina na borda de
@@ -10193,7 +10221,9 @@ static void GmRender(GmLevel* lv) {
         GlassLayerShapes(lv->glass, {{P, GmRadius()}});
         if (p >= 1) lv->animFromH = -1;
     }
+    g_surface = SURFACE_MENU;
     DrawLiquidGlass(rt, br, P, GmRadius(), s, false, false, lv->glass.ok, true);
+    g_surface = SURFACE_WIDGET;
 
     // Conteúdo recortado no vidro (para a rolagem).
     ID2D1RoundedRectangleGeometry* clip = nullptr;
@@ -13786,7 +13816,9 @@ static void NpRender() {
                 g_lqCur = nullptr;
                 int keepTheme = g_panelThemeOverride;
                 if (npSolidTheme) g_panelThemeOverride = 0;  // temas sólidos: o vidro, não a cor sólida
+                g_surface = SURFACE_PLAIN;
                 DrawLiquidGlass(rt, br, r, rr, s, false, hot, true, true);
+                g_surface = SURFACE_WIDGET;
                 g_panelThemeOverride = keepTheme;
                 g_lqCur = keep;
             }
@@ -14176,6 +14208,8 @@ enum BsVal {
     BV_NTFTESTAPPS,                                        // testar as pilhas por app
     BV_SIZERESET,                                          // Tamanho da barra: restaurar
     BV_WHATSNEW,                                           // Novidades desta versão
+    BV_MENUOPACITY, BV_MENUBLUR,                           // menus déroulants
+    BV_WIDGETOPACITY, BV_WIDGETBLUR,                       // widgets et panneaux
     // "Personalizar por monitor": para cada monitor ligado (até 8), o título, o fundo e a cor do texto.
     BV_MONHEAD0, BV_MONSTYLE0 = BV_MONHEAD0 + 8, BV_MONTEXT0 = BV_MONSTYLE0 + 8, BV_MONEND = BV_MONTEXT0 + 8,
 };
@@ -14269,6 +14303,10 @@ static const BsRowDef kBsRows[] = {
     {BR_HEADER, BV_NONE, L"Menus e painéis", 0xE7C4, 0x5E5CE6, L"Tema dos painéis, Tocando agora, pílulas de volume e brilho"},
     {BR_CHOICE, BV_PANELLOOK, L"Tema dos painéis", 0, 0, L"Menus, Central de Controle e painéis: o tema da barra ou um tema próprio"},
     {BR_CHOICE, BV_PANELSTYLE, L"Tema dos menus", 0, 0},
+    {BR_SLIDER, BV_MENUOPACITY, L"Opacidade dos menus", 0, 0, L"Fundo dos menus suspensos: 0 = vidro original, 100 = opaco"},
+    {BR_SLIDER, BV_MENUBLUR, L"Desfoque dos menus", 0, 0, L"Vale para os temas Transparente, Líquido e personalizado"},
+    {BR_SLIDER, BV_WIDGETOPACITY, L"Opacidade dos widgets", 0, 0, L"Central de Controle, painéis, pílulas e dicas: 0 = vidro original, 100 = opaco"},
+    {BR_SLIDER, BV_WIDGETBLUR, L"Desfoque dos widgets", 0, 0, L"Vale para os temas Transparente, Líquido e personalizado"},
     {BR_SWITCH, BV_UPDATES, L"Atualizações pendentes no menu do logo", 0, 0},
     {BR_SWITCH, BV_KBDNAV, L"Ctrl+F2 navega a barra pelo teclado", 0, 0},
     {BR_GROUP, BV_NONE, L"Tocando agora", 0, 0},
@@ -14629,6 +14667,10 @@ static int BsGet(int val) {
         case BV_TCOLOR: return TintPaletteIndex();
         case BV_TLEVEL: return g_settings.tintLevel;
         case BV_TREACH: return g_settings.tintReach;
+        case BV_MENUOPACITY: return g_settings.menuOpacity;
+        case BV_MENUBLUR: return g_settings.menuBlur;
+        case BV_WIDGETOPACITY: return g_settings.widgetOpacity;
+        case BV_WIDGETBLUR: return g_settings.widgetBlur;
         case BV_BSSTYLE: return g_bsStyle;
         case BV_ISLSTYLE: return g_settings.islStyle >= 3 ? g_settings.islStyle - 1 : g_settings.islStyle;  // sem o 2
         case BV_ISLSIZE: return std::clamp((g_settings.islSize - 80) * 100 / 60, 0, 100);
@@ -14999,6 +15041,16 @@ static void BsSet(int val, int v) {
         return;
     }
     v = std::clamp(v, 0, 100);
+    if (val == BV_MENUOPACITY || val == BV_MENUBLUR) {
+        (val == BV_MENUOPACITY ? g_settings.menuOpacity : g_settings.menuBlur) = v;
+        OvrSetInt(val == BV_MENUOPACITY ? L"menuOpacity" : L"menuBlur", v);
+        return;
+    }
+    if (val == BV_WIDGETOPACITY || val == BV_WIDGETBLUR) {
+        (val == BV_WIDGETOPACITY ? g_settings.widgetOpacity : g_settings.widgetBlur) = v;
+        OvrSetInt(val == BV_WIDGETOPACITY ? L"widgetOpacity" : L"widgetBlur", v);
+        return;
+    }
     switch (val) {
         // Os ajustes do tema que está sendo personalizado (cada um guarda os seus).
         case BV_G_TINT: g_themeGlass[ThemeEdit()].transparency = 100 - v; break;
@@ -15941,7 +15993,9 @@ static void BsDrawWindow() {
         rt->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
                                             D2D1::IdentityMatrix(), wa, nullptr, D2D1_LAYER_OPTIONS_NONE),
                       fade);
+    g_surface = SURFACE_PLAIN;
     DrawLiquidGlass(rt, g_bs.brush, win, rad, s, false, false, g_bs.glass.ok, true);
+    g_surface = SURFACE_WIDGET;
     if (fade) {
         rt->PopLayer();
         SafeRelease(fade);
@@ -29705,6 +29759,13 @@ const UiTr kUiTr[] = {
     {L"Menus, Central de Controle e painéis: o tema da barra ou um tema próprio", L"Menus, Control Center and panels: the bar’s theme or their own", L"Menús, Centro de control y paneles: el tema de la barra o uno propio", L"Menus, Centre de contrôle et panneaux : le thème de la barre ou le leur", L"Menüs, Kontrollzentrum und Bereiche: das Design der Leiste oder ein eigenes", L"Menu, Centro di Controllo e pannelli: il tema della barra o uno proprio", L"菜单、控制中心和面板：使用菜单栏主题或单独的主题"},
     {L"Com a barra Transparente: o tema dos menus, da Central e dos painéis; os ajustes abaixo personalizam esse tema", L"With the Clear bar: the theme of the menus, Control Center and panels; the settings below customize that theme", L"Con la barra Transparente: el tema de los menús, el Centro de control y los paneles; los ajustes de abajo personalizan ese tema", L"Avec la barre Transparente : le thème des menus, du Centre de contrôle et des panneaux ; les réglages ci-dessous personnalisent ce thème", L"Mit der Leiste Klar: das Design der Menüs, des Kontrollzentrums und der Bereiche; die Einstellungen unten passen dieses Design an", L"Con la barra Trasparente: il tema dei menu, del Centro di controllo e dei pannelli; le impostazioni sotto personalizzano quel tema", L"透明菜单栏时：菜单、控制中心和面板的主题；下方设置用于自定义该主题"},
     {L"Vidro líquido transparente", L"Clear liquid glass", L"Vidrio líquido transparente", L"Verre liquide transparent", L"Klares Flüssigglas", L"Vetro liquido trasparente", L"透明液态玻璃"},
+    {L"Opacidade dos menus", L"Menu opacity", L"Opacidad de los menús", L"Opacité des menus", L"Deckkraft der Menüs", L"Opacità dei menu", L"菜单不透明度"},
+    {L"Fundo dos menus suspensos: 0 = vidro original, 100 = opaco", L"Drop-down menu background: 0 = original glass, 100 = opaque", L"Fondo de los menús desplegables: 0 = vidrio original, 100 = opaco", L"Fond des menus déroulants : 0 = verre d’origine, 100 = opaque", L"Hintergrund der Dropdown-Menüs: 0 = Originalglas, 100 = deckend", L"Sfondo dei menu a discesa: 0 = vetro originale, 100 = opaco", L"下拉菜单背景：0 = 原始玻璃，100 = 不透明"},
+    {L"Desfoque dos menus", L"Menu blur", L"Desenfoque de los menús", L"Flou des menus", L"Unschärfe der Menüs", L"Sfocatura dei menu", L"菜单模糊"},
+    {L"Vale para os temas Transparente, Líquido e personalizado", L"Applies to the Transparent, Liquid and custom themes", L"Se aplica a los temas Transparente, Líquido y personalizado", L"Agit sur les thèmes Transparent, Liquide et personnalisé", L"Gilt für die Designs Transparent, Flüssig und eigene", L"Vale per i temi Trasparente, Liquido e personalizzato", L"适用于透明、液态和自定义主题"},
+    {L"Opacidade dos widgets", L"Widget opacity", L"Opacidad de los widgets", L"Opacité des widgets", L"Deckkraft der Widgets", L"Opacità dei widget", L"小组件不透明度"},
+    {L"Central de Controle, painéis, pílulas e dicas: 0 = vidro original, 100 = opaco", L"Control Center, panels, pills and tooltips: 0 = original glass, 100 = opaque", L"Centro de control, paneles, píldoras y ayudas: 0 = vidrio original, 100 = opaco", L"Centre de contrôle, panneaux, pilules et infobulles : 0 = verre d’origine, 100 = opaque", L"Kontrollzentrum, Bereiche, Pillen und Tooltips: 0 = Originalglas, 100 = deckend", L"Centro di Controllo, pannelli, pillole e suggerimenti: 0 = vetro originale, 100 = opaco", L"控制中心、面板、胶囊和提示：0 = 原始玻璃，100 = 不透明"},
+    {L"Desfoque dos widgets", L"Widget blur", L"Desenfoque de los widgets", L"Flou des widgets", L"Unschärfe der Widgets", L"Sfocatura dei widget", L"小组件模糊"},
     {L"Tema dos menus", L"Menu theme", L"Tema de los menús", L"Thème des menus", L"Design der Menüs", L"Tema dei menu", L"菜单主题"},
     {L"Acompanhar o tema da barra", L"Match the bar’s theme", L"Igual que el tema de la barra", L"Comme le thème de la barre", L"Wie das Design der Leiste", L"Come il tema della barra", L"跟随菜单栏主题"},
     {L"Personalizar", L"Customize", L"Personalizar", L"Personnaliser", L"Anpassen", L"Personalizza", L"自定义"},
