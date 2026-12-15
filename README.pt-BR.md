@@ -109,6 +109,11 @@ A barra roda num processo próprio do Windhawk (aparece como Windhawk no Gerenci
 - Com o vidro ao vivo, os fundos líquidos da barra e o fundo Vidro sem "ao vivo", a barra (e, com o vidro ao vivo, os painéis) não aparece em capturas de tela.
 - Se o próprio Windhawk rodar como administrador (modo portátil aberto elevado), a barra não mostra os ícones da bandeja: deixar os dados da bandeja do shell chegarem a uma barra elevada também deixaria qualquer app mandar ícones falsos para ela.
 
+## Comunidade
+Entre no servidor do Discord **Windhawk Mods by Thiago** para ver as novidades, tirar dúvidas e mostrar o seu desktop:
+
+**[Entrar no Discord](https://discord.gg/RVXwxDtMPS)**
+
 ## Licença
 
 [GPL-3.0](LICENSE)
