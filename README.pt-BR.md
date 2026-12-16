@@ -10,6 +10,20 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 
 ---
 
+## Novidades da 1.3.0
+
+- **Menu Controles**: quando o app em primeiro plano é o que está tocando música ou vídeo (Spotify, Media Player, Apple Music…), ganha um menu Controles, como o do app Música no Mac: reproduzir ou pausar, parar, próxima, anterior, o volume só do app, e aleatório e repetir quando o app oferece
+- **Atividades ao Vivo** (opcional, como no macOS 27.3): o que está tocando e o timer rodando viram ovais compactos à esquerda dos ícones, a capa com uma onda em movimento e o timer em laranja; um clique abre os detalhes (Ajustes → Itens da barra de menus)
+- **Áreas de trabalho** (opcional): uma bolinha por área de trabalho virtual, como no komorebi; clique numa bolinha para ir a ela, gire a roda do mouse para passar de uma a outra, clique direito para criar ou fechar (Ajustes → Itens da barra de menus). **Áreas de trabalho no centro** fixa as bolinhas no meio da barra, e as pílulas de aviso do mod saem delas
+- **Bandeja em lista**: cada app numa linha, com o nome; a seta (ou o clique direito) na linha abre o menu do próprio app (Ajustes → Itens da barra de menus → Ícones da bandeja)
+- **Sobre este PC**: uma janela de vidro com o nome do computador, a edição e a versão do Windows, processador, memória, placa de vídeo, disco do sistema e usuário, e **Mais informações…** para as Configurações do Windows (issue #24)
+- **Botões nas notificações**: quando a notificação tem botões (Aceitar, Marcar como lida…), clique na pílula para vê-los e usá-los ali mesmo (funciona com a maioria dos apps de desktop e com botões que abrem um link; as notificações do próprio Windows mantêm os botões no Windows) (issue #29)
+- **Monitor do sistema** (opcional): uso de CPU e de memória na barra; um clique mostra os dois com barras de uso, há quanto tempo o PC está ligado e o Gerenciador de Tarefas (issue #32)
+- **Win+N e Win+A** (opcional): abrem as notificações e a Central de Controle da barra no lugar dos do Windows (issue #32)
+- **Vidro mais fosco**: a parte final dos controles *Transparente ↔ fosco* e *Desfoque do fundo* agora vai muito mais longe, até uma tinta quase sólida e um desfoque forte; o **Visual Sequoia** em Personalizar tema aplica isso num clique (PR #30 de ckillerz, issue #31)
+- **Russo**: o mod agora também vem em Русский
+- **Correções e pequenas novidades**: *Ocultar em tela cheia* funciona com a alça e esconde a alça também (#19); *Atraso para mostrar* e *Atraso para ocultar* para a barra oculta por janela maximizada (#20); a caixa de Reiniciar, Desligar e Encerrar sessão aparece e some com fade (#21); com a alça e *Cor da janela*, a barra só pega a cor de uma janela maximizada (#22); um clique numa pílula de aviso sem ação a fecha (#25); a pílula de brilho também aparece com as teclas de brilho do notebook (#26)
+
 ## Novidades da 1.2.0
 
 - **Novidades**: depois de atualizar, uma caixa de vidro mostra o que mudou (Ajustes → Ajustes e backup → Novidades desta versão abre de novo)
@@ -65,7 +79,7 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 - **Barra**: nove cores de seleção, ou um degradê de duas (uma para a barra, os menus e os interruptores deles), a fonte, a altura da barra e um tamanho só para ícones e texto; some com apps em tela cheia; pode se ocultar enquanto uma janela está maximizada (e volta sozinha na área de trabalho), ou ficar oculta até um clique numa alça fina no centro do topo; todos os monitores ou o que você escolher
 - **Discos** (opcional): o menu lista os discos locais e removíveis com uma barra de uso e abre cada um no Explorador; clicar na capa do álbum abre o app que está tocando
 - **Janela de ajustes**: logo → **Ajustes da Barra de Menus…** abre os ajustes numa janela no estilo do macOS, com busca, aplicados na hora, sem reiniciar a barra
-- **O seu idioma**: segue o idioma do Windows, ou escolha um (inglês, português, espanhol, francês, alemão, italiano e chinês simplificado)
+- **O seu idioma**: segue o idioma do Windows, ou escolha um (inglês, português, espanhol, francês, alemão, italiano, chinês simplificado e russo)
 
 ---
 
@@ -105,7 +119,9 @@ A barra roda num processo próprio do Windhawk (aparece como Windhawk no Gerenci
 - O Bluetooth lista os aparelhos conectados, clássicos e Bluetooth LE (mouses, teclados); conectar e desconectar um aparelho já pareado abre as Configurações. Aparelhos novos podem ser encontrados e pareados na pílula do Bluetooth da barra (o código do pareamento aparece na pílula, para confirmar ou digitar no aparelho), menos os que pedem para digitar um PIN no PC, que precisam das Configurações.
 - O modo de energia e a economia de energia usam funções não documentadas do Windows; se o Windows recusar, o bloco abre a página certa das Configurações.
 - A gravação de tela usa Win+Shift+R e precisa da Ferramenta de Captura atualizada.
-- Responder pela pílula funciona com apps que registram um ativador de notificações no Windows; senão, a pílula abre o app e copia o seu texto.
+- Responder pela pílula funciona com apps que registram um ativador de notificações no Windows; senão, a pílula abre o app e copia o seu texto. Os botões das notificações só aparecem quando o app registra esse ativador ou quando o botão abre um link; as notificações do próprio Windows e de alguns apps da Loja mantêm os botões no Windows.
+- As bolinhas das áreas de trabalho leem as áreas virtuais do Windows no registro (o Windows não tem API pública para elas); uma atualização futura do Windows pode mudar onde elas ficam.
+- A pílula de brilho das teclas de brilho precisa de uma tela que informe o brilho ao Windows (telas de notebook); os botões do próprio monitor externo não são vistos.
 - Com o vidro ao vivo, os fundos líquidos da barra e o fundo Vidro sem "ao vivo", a barra (e, com o vidro ao vivo, os painéis) não aparece em capturas de tela.
 - Se o próprio Windhawk rodar como administrador (modo portátil aberto elevado), a barra não mostra os ícones da bandeja: deixar os dados da bandeja do shell chegarem a uma barra elevada também deixaria qualquer app mandar ícones falsos para ela.
 

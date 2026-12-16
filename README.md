@@ -10,6 +10,20 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 
 ---
 
+## New in 1.3.0
+
+- **Controls menu**: when the app in front is the one playing music or video (Spotify, Media Player, Apple Music…), a Controls menu joins its menus, like the Music app's on the Mac: play or pause, stop, next, previous, the app's own volume, and shuffle and repeat when the app offers them
+- **Live Activities** (optional, as in macOS 27.3): what's playing and a running timer become compact ovals to the left of the icons, the cover with a moving wave and the timer in orange; a click opens the details (Settings → Menu Bar Items)
+- **Desktops** (optional): one dot per virtual desktop, as in komorebi; click a dot to go there, turn the mouse wheel to move between them, right-click to create or close one (Settings → Menu Bar Items). **Desktops in the center** pins them to the middle of the bar, and the mod's notification pills flow out of them
+- **Tray as a list**: each app in a row with its name; the arrow (or a right-click) on a row opens that app's own menu (Settings → Menu Bar Items → Tray Icons)
+- **About This PC**: a glass window with the computer's name, Windows edition and version, processor, memory, graphics, system disk and user, plus **More Info…** for Windows Settings (issue #24)
+- **Notification buttons**: when a notification has buttons (Accept, Mark as read…), click its pill to see them and use them right there (works with most desktop apps and buttons that open a link; Windows' own notifications keep their buttons in Windows) (issue #29)
+- **System Monitor** (optional): CPU and memory use on the bar; a click shows both with usage bars, how long the PC has been on, and Task Manager (issue #32)
+- **Win+N and Win+A** (optional): open the bar's notifications and Control Center instead of Windows' own (issue #32)
+- **More frosted glass**: the last part of the *Clear ↔ frosted* and *Background blur* sliders now goes much further, up to an almost solid tint and a strong blur; **Sequoia look** in Customize theme applies it in one click (PR #30 by ckillerz, issue #31)
+- **Russian**: the mod now also comes in Русский
+- **Fixes and small additions**: *Hide in full screen* works with the handle, hiding the handle too (#19); *Delay before showing* and *Delay before hiding* for the bar hidden by a maximized window (#20); the Restart, Shut Down and Sign Out box fades in and out (#21); with the handle and *Window color*, the bar only takes a maximized window's color (#22); a click on a notice pill with no action closes it (#25); the brightness pill also shows for the laptop's brightness keys (#26)
+
 ## New in 1.2.0
 
 - **What's New**: after an update, a glass window lists what changed (Settings → Settings and backup → What's New in This Version opens it again)
@@ -65,7 +79,7 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 - **Bar**: nine selection colors, or a gradient of two (one for the bar, the menus and their switches), the font, the bar height and one size for icons and text; hides with full-screen apps; optionally hides while a window is maximized (and comes back by itself on the desktop), or stays hidden until you click a thin handle at the top center; every monitor or the one you choose
 - **Disks** (optional): the menu lists every local and removable disk with a usage bar and opens it in Explorer; clicking the album cover opens the playing app
 - **Settings window**: logo → **Menu Bar Settings…** opens the settings in a macOS-style window, with search, applied live without restarting the bar
-- **Your language**: follows the Windows display language, or pick one (English, Portuguese, Spanish, French, German, Italian and Simplified Chinese)
+- **Your language**: follows the Windows display language, or pick one (English, Portuguese, Spanish, French, German, Italian, Simplified Chinese and Russian)
 
 ---
 
@@ -105,7 +119,9 @@ The bar runs in its own Windhawk process (shown as Windhawk in Task Manager), so
 - Bluetooth lists the connected devices, classic and Bluetooth LE (mice, keyboards); connecting and disconnecting a paired device opens Settings. New devices can be found and paired in the bar's Bluetooth pill (the pairing code shows in the pill, to confirm or to type on the device), except devices that ask you to type a PIN on the PC, which need Settings.
 - Power mode and energy saver use undocumented Windows functions; if Windows refuses, the tile opens the matching Settings page.
 - Screen recording uses Win+Shift+R and needs an up-to-date Snipping Tool.
-- Replying from the pill works with apps that register a notification activator with Windows; otherwise the pill opens the app and copies your text.
+- Replying from the pill works with apps that register a notification activator with Windows; otherwise the pill opens the app and copies your text. Notification buttons show only when the app registers that activator or the button opens a link; Windows' own notifications and some Store apps keep their buttons in Windows.
+- The desktops dots read Windows' virtual desktops from the registry (Windows has no public API for them); a future Windows update could change where they're kept.
+- The brightness pill for the brightness keys needs a display that reports brightness to Windows (laptop screens); an external monitor's own buttons aren't seen.
 - With live glass, the bar's liquid backgrounds and the Glass background without "live", the bar (and, with live glass, the panels) doesn't show up in screenshots.
 - If Windhawk itself runs as administrator (portable mode started elevated), the bar doesn't show the tray icons: letting the shell's tray data reach an elevated bar would also let any app send it fake icons.
 
