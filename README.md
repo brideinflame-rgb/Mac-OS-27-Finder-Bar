@@ -121,6 +121,7 @@ The bar runs in its own Windhawk process (shown as Windhawk in Task Manager), so
 - Screen recording uses Win+Shift+R and needs an up-to-date Snipping Tool.
 - Replying from the pill works with apps that register a notification activator with Windows; otherwise the pill opens the app and copies your text. Notification buttons show only when the app registers that activator or the button opens a link; Windows' own notifications and some Store apps keep their buttons in Windows.
 - The desktops dots read Windows' virtual desktops from the registry (Windows has no public API for them); a future Windows update could change where they're kept.
+- The desktops dots switch desktops with Windows' own shortcuts, one step at a time, so a jump of several desktops plays each switch, and while a window running as administrator is in front Windows ignores those shortcuts (click another window first).
 - The brightness pill for the brightness keys needs a display that reports brightness to Windows (laptop screens); an external monitor's own buttons aren't seen.
 - With live glass, the bar's liquid backgrounds and the Glass background without "live", the bar (and, with live glass, the panels) doesn't show up in screenshots.
 - If Windhawk itself runs as administrator (portable mode started elevated), the bar doesn't show the tray icons: letting the shell's tray data reach an elevated bar would also let any app send it fake icons.

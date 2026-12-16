@@ -121,6 +121,7 @@ A barra roda num processo próprio do Windhawk (aparece como Windhawk no Gerenci
 - A gravação de tela usa Win+Shift+R e precisa da Ferramenta de Captura atualizada.
 - Responder pela pílula funciona com apps que registram um ativador de notificações no Windows; senão, a pílula abre o app e copia o seu texto. Os botões das notificações só aparecem quando o app registra esse ativador ou quando o botão abre um link; as notificações do próprio Windows e de alguns apps da Loja mantêm os botões no Windows.
 - As bolinhas das áreas de trabalho leem as áreas virtuais do Windows no registro (o Windows não tem API pública para elas); uma atualização futura do Windows pode mudar onde elas ficam.
+- As bolinhas das áreas de trabalho trocam de área com os atalhos do próprio Windows, um passo por vez: um salto de várias áreas mostra cada troca, e com uma janela rodando como administrador na frente o Windows ignora esses atalhos (clique antes em outra janela).
 - A pílula de brilho das teclas de brilho precisa de uma tela que informe o brilho ao Windows (telas de notebook); os botões do próprio monitor externo não são vistos.
 - Com o vidro ao vivo, os fundos líquidos da barra e o fundo Vidro sem "ao vivo", a barra (e, com o vidro ao vivo, os painéis) não aparece em capturas de tela.
 - Se o próprio Windhawk rodar como administrador (modo portátil aberto elevado), a barra não mostra os ícones da bandeja: deixar os dados da bandeja do shell chegarem a uma barra elevada também deixaria qualquer app mandar ícones falsos para ela.
