@@ -16315,6 +16315,7 @@ static void SmContextMenu(Bar* b, int idx) {
     AddItem(m, 11, L"RAM", g_settings.showRam);
     AddItem(m, 12, L"GPU", g_settings.showGpu);
     AddItem(m, 13, T(L"Velocidade da rede"), g_settings.showNetSpeed);
+    if (g_settings.showSysmon) AddItem(m, 15, T(L"CPU + RAM (clássico)"), g_settings.showSysmon);
     AddItem(m, 14, T(L"Cores de alerta em carga alta"), g_settings.sysMonColor);
     AddSep(m);
     AddItem(m, 20, T(L"Abrir o Gerenciador de Tarefas"));
@@ -16353,6 +16354,10 @@ static void SmContextMenu(Bar* b, int idx) {
     } else if (cmd == 14) {
         g_settings.sysMonColor = !g_settings.sysMonColor;
         OvrSetInt(L"sysMonColor", g_settings.sysMonColor ? 1 : 0);
+    } else if (cmd == 15) {
+        g_settings.showSysmon = !g_settings.showSysmon;
+        OvrSetInt(L"showSysmon", g_settings.showSysmon ? 1 : 0);
+        SmSyncWake();
     } else if (cmd == 20) {
         ShellExecuteW(nullptr, L"open", L"taskmgr.exe", nullptr, nullptr, SW_SHOWNORMAL);
     } else if (cmd == 21) {
@@ -16450,7 +16455,7 @@ static const BsRowDef kBsRows[] = {
     {BR_ITEM, BV_RAM, L"Uso da RAM", 0xE964, 0xBF5AF2, L"Memória física usada; clique para ver cache, memória disponível e apps"},
     {BR_ITEM, BV_GPU, L"Uso da GPU", 0xE7F8, 0x30D158, L"Placa de vídeo ativa (3D, vídeo e computação); clique para VRAM e temperatura"},
     {BR_ITEM, BV_NETSPD, L"Velocidade da rede (Down & Up)", 0xE8CB, 0x5AC8FA, L"Download e upload em tempo real; clique para o gráfico e o total da sessão"},
-    {BR_ITEM, BV_SYSMON, L"Monitor do sistema", 0xE9D9, 0x30D158, L"Uso de CPU e de memória na barra; clique para os detalhes"},
+    {BR_ITEM, BV_SYSMON, L"CPU + RAM (clássico)", 0xE9D9, 0x30D158, L"Uso de CPU e de memória num único item em linha; clique para os detalhes"},
     {BR_CHOICE, BV_SMSTYLE, L"Estilo do monitor na barra", 0, 0, L"Empilhado usa duas linhas compactas, como o Stats e o iStat Menus no macOS"},
     {BR_SWITCH, BV_SMCOLOR, L"Cores de alerta em carga alta", 0, 0, L"Âmbar acima de 75% e vermelho suave acima de 90%"},
     {BR_CHOICE, BV_SMRATE, L"Atualizar o monitor a cada", 0, 0},
@@ -33364,6 +33369,8 @@ const UiTr kUiTr[] = {
     {L"Calculando uso dos aplicativos…", L"Measuring app usage…", L"Calculando uso de aplicaciones…", L"Calcul de l’utilisation des apps…", L"App-Auslastung wird gemessen…", L"Calcolo utilizzo app…", L"正在统计应用占用…", L"Измерение загрузки приложений…"},
     {L"Abrir o Gerenciador de Tarefas", L"Open Task Manager", L"Abrir el Administrador de tareas", L"Ouvrir le Gestionnaire des tâches", L"Task-Manager öffnen", L"Apri Gestione attività", L"打开任务管理器", L"Открыть Диспетчер задач"},
     {L"Monitor de Recursos", L"Resource Monitor", L"Monitor de recursos", L"Moniteur de ressources", L"Ressourcenmonitor", L"Monitoraggio risorse", L"资源监视器", L"Монитор ресурсов"},
+    {L"CPU + RAM (clássico)", L"CPU + RAM (classic)", L"CPU + RAM (clásico)", L"CPU + RAM (classique)", L"CPU + RAM (klassisch)", L"CPU + RAM (classico)", L"CPU + 内存 (经典单行)", L"ЦП + ОЗУ (классический)"},
+    {L"Uso de CPU e de memória num único item em linha; clique para os detalhes", L"Combined single-line CPU and memory item; click for details", L"Uso combinado de CPU y memoria en una línea; haz clic para los detalles", L"Élément combiné CPU et mémoire sur une ligne ; cliquez pour les détails", L"Kombinierte einzeilige CPU- und Speicheranzeige; klicken für Details", L"Elemento combinato CPU e memoria su una riga; fai clic per i dettagli", L"单行合并显示 CPU 和内存使用率；点击查看详情", L"Объединённый однострочный индикатор ЦП и памяти; нажмите для подробностей"},
 };
 const size_t kUiTrCount = ARRAYSIZE(kUiTr);
 
