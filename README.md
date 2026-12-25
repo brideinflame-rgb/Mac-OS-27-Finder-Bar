@@ -10,6 +10,17 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 
 ---
 
+## New in 1.4.0
+
+- **System Monitor**, made by [FarelX](https://github.com/FarelX) (PR #35): **CPU**, **RAM**, **GPU** and **Network Speed** as separate, optional items on the bar, in three styles (stacked, stacked with a gauge, or inline), with warning colors under high load and updates every 1, 2 or 5 seconds (Settings → Menu Bar Items)
+- **System Monitor panel**: click any of these items for graphs of the last 60 seconds, hardware details, the apps using the PC the most and Task Manager. Nothing is measured while the items are off and the panel is closed
+- **Menu theme**: the theme of the menus and panels is now chosen in one place, Customize theme, for every bar theme
+- **Fixes**: the bar no longer crashes when a browser tab or player closes while it's playing (#37, found by NicolasR16); What's New no longer comes back after a small fix release
+
+<p>
+<img src="screenshots/ss1.png" height="260"> <img src="screenshots/ss2.png" height="260"> <img src="screenshots/ss3.png" height="260">
+</p>
+
 ## New in 1.3.0
 
 - **Controls menu**: when the app in front is the one playing music or video (Spotify, Media Player, Apple Music…), a Controls menu joins its menus, like the Music app's on the Mac: play or pause, stop, next, previous, the app's own volume, and shuffle and repeat when the app offers them
@@ -74,7 +85,7 @@ A [Windhawk](https://windhawk.net) mod that adds a macOS 27-style menu bar to th
 - **Notifications** (turn on *Receive app notifications* in **Menu Bar Settings…** → **Notice pills** → **Notifications button**): app notifications go to the bell panel, grouped by app, and also to a pill when notice pills are on; **reply** to messages (like WhatsApp) right from the pill or the panel's Reply button when the app supports it, and your replies stay in the card; new messages from the same conversation go into the same card; **drag** a notification aside to clear it; the panel is **Floating** (default: the top and each notification in its own glass card; with three apps or more, a stack you turn with the wheel) or **Inside the box**; optionally, with notice pills on, **only the bar** shows notifications (Windows' banners move off the screen while the bar shows them)
 - **Calendar**: click the clock for the calendar and your agenda from your own .ics files (read locally, never downloaded), imported right from the settings
 - **Weather**: the temperature on the bar and a glass widget with the forecast (Open-Meteo, MET Norway or wttr.in, no account needed); the widget is colored, liquid glass or plain glass, and its animations can be turned off
-- **Themes**: transparent (default), glass, liquid glass, custom liquid glass, "Window color" (transparent over the desktop, the color of the title bar of the maximized window on that display) or solid light, dark and OLED. The bar's theme also styles the menus, the Control Center, the panels and the pills; **Panel theme** can give the menus their own. One theme for every display, or **Customize per display** for a background and text color on each one
+- **Themes**: transparent (default), glass, liquid glass, custom liquid glass, "Window color" (transparent over the desktop, the color of the title bar of the maximized window on that display) or solid light, dark and OLED. The bar's theme also styles the menus, the Control Center, the panels and the pills; **Menu theme**, in Customize theme, can give the menus their own. One theme for every display, or **Customize per display** for a background and text color on each one
 - **Customize theme**: each glass theme keeps its own settings (transparent ↔ frosted, edge refraction and background blur for the liquid ones, and **Live**, which keeps videos and animated wallpapers moving behind the glass), with **Restore defaults** for that theme. **Custom liquid glass** (the theme from Siri Plus Launchpad): your color at the top, fading to clear glass at the bottom, with a fine line of light along the bottom edge
 - **Bar**: nine selection colors, or a gradient of two (one for the bar, the menus and their switches), the font, the bar height and one size for icons and text; hides with full-screen apps; optionally hides while a window is maximized (and comes back by itself on the desktop), or stays hidden until you click a thin handle at the top center; every monitor or the one you choose
 - **Disks** (optional): the menu lists every local and removable disk with a usage bar and opens it in Explorer; clicking the album cover opens the playing app

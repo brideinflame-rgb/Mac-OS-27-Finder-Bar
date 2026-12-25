@@ -10,6 +10,17 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 
 ---
 
+## Novidades da 1.4.0
+
+- **Monitor do sistema**, feito por [FarelX](https://github.com/FarelX) (PR #35): **CPU**, **RAM**, **GPU** e **Velocidade da rede** em itens separados e opcionais na barra, em três estilos (empilhado, empilhado com barra ou em linha), com cores de alerta em carga alta e atualização a cada 1, 2 ou 5 segundos (Ajustes → Itens da barra de menus)
+- **Painel do Monitor do sistema**: clique em qualquer um desses itens para ver gráficos dos últimos 60 segundos, detalhes do hardware, os apps que mais usam o PC e o Gerenciador de Tarefas. Nada é medido com os itens desligados e o painel fechado
+- **Tema dos menus**: o tema dos menus e painéis agora é escolhido num lugar só, em Personalizar tema, com qualquer fundo de barra
+- **Correções**: a barra não fecha mais sozinha quando uma aba ou player é fechado durante a reprodução (#37, encontrado por NicolasR16); as Novidades não voltam a aparecer depois de uma correção pequena
+
+<p>
+<img src="screenshots/ss1.png" height="260"> <img src="screenshots/ss2.png" height="260"> <img src="screenshots/ss3.png" height="260">
+</p>
+
 ## Novidades da 1.3.0
 
 - **Menu Controles**: quando o app em primeiro plano é o que está tocando música ou vídeo (Spotify, Media Player, Apple Music…), ganha um menu Controles, como o do app Música no Mac: reproduzir ou pausar, parar, próxima, anterior, o volume só do app, e aleatório e repetir quando o app oferece
@@ -74,7 +85,7 @@ Um mod do [Windhawk](https://windhawk.net) que coloca uma barra de menus no esti
 - **Notificações** (ligue *Receber as notificações dos apps* em **Ajustes da Barra de Menus…** → **Pílulas de aviso** → **Botão de Notificações**): as notificações dos apps vão para o painel do sino, agrupadas por app, e também para a pílula quando as pílulas estão ligadas; **responda** mensagens (como do WhatsApp) direto pela pílula ou pelo botão Responder do painel quando o app permite, e as suas respostas ficam no cartão; mensagens novas da mesma conversa entram no mesmo cartão; **arraste** uma notificação para o lado para apagá-la; o painel é **Flutuante** (padrão: o topo e cada notificação no seu próprio cartão de vidro; com três apps ou mais, uma pilha que gira com a roda) ou **Dentro da caixa**; e, se quiser, com as pílulas ligadas, **só a barra** mostra as notificações (as faixas do Windows saem da tela enquanto a barra as mostra)
 - **Calendário**: clique no relógio para ver o calendário e a sua agenda, de arquivos .ics seus (lidos no PC, nunca baixados), importados direto pelos ajustes
 - **Previsão do tempo**: a temperatura na barra e um widget de vidro com a previsão (Open-Meteo, MET Norway ou wttr.in, sem precisar de conta); o widget pode ser colorido, de vidro líquido ou de vidro, e as animações podem ser desligadas
-- **Temas**: transparente (padrão), vidro, vidro líquido, vidro líquido personalizado, "Cor da janela" (transparente na área de trabalho, com a cor da barra de título da janela maximizada naquele monitor) ou sólidos claro, escuro e OLED. O tema da barra vale também para os menus, a Central de Controle, os painéis e as pílulas; **Tema dos painéis** dá aos menus um tema próprio. Um tema para todos os monitores, ou **Personalizar por monitor** para dar a cada um fundo e cor do texto próprios
+- **Temas**: transparente (padrão), vidro, vidro líquido, vidro líquido personalizado, "Cor da janela" (transparente na área de trabalho, com a cor da barra de título da janela maximizada naquele monitor) ou sólidos claro, escuro e OLED. O tema da barra vale também para os menus, a Central de Controle, os painéis e as pílulas; **Tema dos menus**, em Personalizar tema, dá aos menus um tema próprio. Um tema para todos os monitores, ou **Personalizar por monitor** para dar a cada um fundo e cor do texto próprios
 - **Personalizar tema**: cada tema de vidro guarda os seus ajustes (transparente ↔ fosco, refração nas bordas e desfoque do fundo nos líquidos, e **Ao vivo**, que mantém vídeos e papéis de parede animados se mexendo atrás do vidro), com **Restaurar o padrão** do tema. **Vidro líquido personalizado** (o tema do Siri Plus Launchpad): a sua cor no topo, sumindo em vidro limpo embaixo, com uma linha fina de luz na borda de baixo
 - **Barra**: nove cores de seleção, ou um degradê de duas (uma para a barra, os menus e os interruptores deles), a fonte, a altura da barra e um tamanho só para ícones e texto; some com apps em tela cheia; pode se ocultar enquanto uma janela está maximizada (e volta sozinha na área de trabalho), ou ficar oculta até um clique numa alça fina no centro do topo; todos os monitores ou o que você escolher
 - **Discos** (opcional): o menu lista os discos locais e removíveis com uma barra de uso e abre cada um no Explorador; clicar na capa do álbum abre o app que está tocando
